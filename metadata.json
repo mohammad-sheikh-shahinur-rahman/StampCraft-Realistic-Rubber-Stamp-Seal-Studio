@@ -1,0 +1,6 @@
+{
+  "name": "StampCraft – Realistic Rubber Stamp & Seal Studio",
+  "description": "A professional Android application for creating highly realistic rubber stamp and seal impressions with advanced fresh ink rendering, paper textures, and custom design tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
