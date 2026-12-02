@@ -32,6 +32,15 @@ enum class FontStyle(val displayName: String) {
     ELEGANT_SCRIPT("Elegant Script")
 }
 
+enum class StampCategory(val displayName: String) {
+    ALL("All"),
+    BENGALI("Bengali"),
+    OFFICIAL("Official"),
+    CORPORATE("Corporate"),
+    MEDICAL("Medical"),
+    BANK("Bank")
+}
+
 data class StampConfig(
     val title: String = "Official Approval",
     val shape: StampShape = StampShape.COMPANY_SEAL,
@@ -56,10 +65,47 @@ data class StampConfig(
     val paperType: PaperType = PaperType.CREAM_PAPER,
     val customPhotoUri: String? = null,
     val randomSeed: Long = 42L,
-    val isCleanPreview: Boolean = false // Before/After toggle
+    val isCleanPreview: Boolean = false,
+    val category: StampCategory = StampCategory.OFFICIAL
 ) {
     companion object {
         val presets = listOf(
+            StampConfig(
+                title = "United Nations International Seal",
+                shape = StampShape.COMPANY_SEAL,
+                textTop = "UNITED NATIONS SECRETARIAT",
+                textBottom = "OFFICIAL DOCUMENT AUTHENTICATION",
+                textCenter = "INTERNATIONAL PEACE",
+                subText = "GENEVA • NEW YORK",
+                emblem = StampEmblem.SCALE,
+                inkColor = InkColorOption.ROYAL_BLUE,
+                rotation = -1.0f,
+                category = StampCategory.OFFICIAL
+            ),
+            StampConfig(
+                title = "ISO 9001:2026 Quality Certified Seal",
+                shape = StampShape.SERRATED_SEAL,
+                textTop = "GLOBAL QUALITY ASSURANCE BOARD",
+                textBottom = "INTERNATIONAL STANDARDS ORGANIZATION",
+                textCenter = "ISO 9001:2026\nCERTIFIED",
+                subText = "REG. #QMS-99821",
+                emblem = StampEmblem.SHIELD,
+                inkColor = InkColorOption.BLACK,
+                rotation = 1.0f,
+                category = StampCategory.CORPORATE
+            ),
+            StampConfig(
+                title = "Supreme Court Justice Seal",
+                shape = StampShape.CIRCULAR,
+                textTop = "SUPREME COURT OF JUSTICE",
+                textBottom = "VERIFIED JUDICIAL ORDER",
+                textCenter = "JUSTICE & TRUTH",
+                subText = "AUTHENTICATED",
+                emblem = StampEmblem.CROWN,
+                inkColor = InkColorOption.ROYAL_BLUE,
+                rotation = -2.0f,
+                category = StampCategory.OFFICIAL
+            ),
             StampConfig(
                 title = "Bengali Marriage Registrar (কাজি ও নিকাহ সিল)",
                 shape = StampShape.RECTANGULAR,
@@ -69,7 +115,8 @@ data class StampConfig(
                 subText = "বিবাহ ও তালাক নিবন্ধক (ই.বি.)",
                 emblem = StampEmblem.NONE,
                 inkColor = InkColorOption.ROYAL_BLUE,
-                rotation = 1.0f
+                rotation = 1.0f,
+                category = StampCategory.BENGALI
             ),
             StampConfig(
                 title = "Medical Doctor Prescription Stamp",
@@ -80,7 +127,8 @@ data class StampConfig(
                 subText = "REG. NO: A-45210",
                 emblem = StampEmblem.NONE,
                 inkColor = InkColorOption.VIOLET,
-                rotation = -1.5f
+                rotation = -1.5f,
+                category = StampCategory.MEDICAL
             ),
             StampConfig(
                 title = "Bank PAID Official Stamp",
@@ -91,7 +139,8 @@ data class StampConfig(
                 subText = "DATE: 02 DEC 2026",
                 emblem = StampEmblem.NONE,
                 inkColor = InkColorOption.RED,
-                rotation = 2.0f
+                rotation = 2.0f,
+                category = StampCategory.BANK
             ),
             StampConfig(
                 title = "Bengali Business Seal (বাংলা সিল)",
@@ -102,17 +151,8 @@ data class StampConfig(
                 subText = "মোবাইল: 01736645633",
                 emblem = StampEmblem.NONE,
                 inkColor = InkColorOption.ROYAL_BLUE,
-                rotation = 1.5f
-            ),
-            StampConfig(
-                title = "Serrated Notary Seal",
-                shape = StampShape.SERRATED_SEAL,
-                textTop = "COMMONWEALTH OF MASSACHUSETTS",
-                textBottom = "LICENSED SITE PROFESSIONAL",
-                textCenter = "NOTARY PUBLIC\nNO. 98420",
-                subText = "REGISTERED SEAL",
-                emblem = StampEmblem.CROWN,
-                inkColor = InkColorOption.BLACK
+                rotation = 1.5f,
+                category = StampCategory.BENGALI
             ),
             StampConfig(
                 title = "Company Corporate Seal",
@@ -122,7 +162,8 @@ data class StampConfig(
                 textCenter = "CONFIDENTIAL",
                 subText = "EST. 2024",
                 emblem = StampEmblem.SHIELD,
-                inkColor = InkColorOption.ROYAL_BLUE
+                inkColor = InkColorOption.ROYAL_BLUE,
+                category = StampCategory.CORPORATE
             )
         )
     }

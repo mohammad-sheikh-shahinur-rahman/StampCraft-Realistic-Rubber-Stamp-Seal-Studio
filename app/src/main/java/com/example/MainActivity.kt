@@ -15,6 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.ui.screens.DesignerScreen
 import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.viewmodel.StampViewModel
 
@@ -37,11 +38,22 @@ class MainActivity : ComponentActivity() {
                                 viewModel = viewModel,
                                 onNavigateToDesigner = {
                                     navController.navigate("designer")
+                                },
+                                onNavigateToSettings = {
+                                    navController.navigate("settings")
                                 }
                             )
                         }
                         composable("designer") {
                             DesignerScreen(
+                                viewModel = viewModel,
+                                onBack = {
+                                    navController.popBackStack()
+                                }
+                            )
+                        }
+                        composable("settings") {
+                            SettingsScreen(
                                 viewModel = viewModel,
                                 onBack = {
                                     navController.popBackStack()
